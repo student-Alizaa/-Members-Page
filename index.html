@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Meet the Vision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            --accent-color: #667eea;
+            --accent-secondary: #764ba2;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c6db;
+            --text-dark: #2c3e50;
+            --bg-dark: #0f0f23;
+            --bg-card: #1a1a2e;
+            --bg-light: rgba(255, 255, 255, 0.05);
+            --shadow-primary: 0 20px 40px rgba(102, 126, 234, 0.3);
+            --shadow-hover: 0 30px 60px rgba(102, 126, 234, 0.4);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-gradient);
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: all 0.8s ease;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header {
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            color: var(--text-primary);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(15, 15, 35, 0.98);
+            backdrop-filter: blur(30px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--primary-gradient);
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .hero {
+            background: var(--primary-gradient);
+            color: var(--text-primary);
+            text-align: center;
+            padding: 150px 2rem 100px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a"><stop offset="0" stop-color="%23ffffff" stop-opacity=".1"/><stop offset="1" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="300" fill="url(%23a)"/><circle cx="800" cy="600" r="250" fill="url(%23a)"/></svg>') no-repeat center;
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, transparent 0%, var(--bg-dark) 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.3s both;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-cta:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .team-section {
+            padding: 120px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-gradient);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 5rem;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0.05;
+            transition: var(--transition);
+        }
+
+        .team-card:hover::before {
+            left: 0;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-color);
+        }
+
+        .team-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid var(--accent-color);
+            transition: var(--transition);
+            background: var(--bg-dark);
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .team-card:hover .team-avatar img {
+            transform: scale(1.2);
+        }
+
+        .team-avatar img:not([src]) {
+            background: var(--primary-gradient);
+        }
+
+        .team-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-role {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-bio {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .social-links a.linkedin:hover { 
+            background: #0077b5; 
+            color: white;
+            border-color: #0077b5;
+        }
+        .social-links a.github:hover { 
+            background: #333; 
+            color: white;
+            border-color: #333;
+        }
+        .social-links a.twitter:hover { 
+            background: #1da1f2; 
+            color: white;
+            border-color: #1da1f2;
+        }
+
+        .skills-section {
+            background: var(--bg-card);
+            padding: 100px 2rem;
+            margin: 50px 0;
+        }
+
+        .skills-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-color);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .testimonials {
+            padding: 120px 2rem;
+            position: relative;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0.02;
+            border-radius: 50px;
+            margin: 2rem;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .testimonial:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-primary);
+            border-color: var(--accent-color);
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            opacity: 0.5;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-role {
+            color: var(--accent-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.25rem;
+            margin-top: 1rem;
+        }
+
+        .testimonial-rating i {
+            color: #ffd700;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-color);
+            color: var(--text-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--primary-gradient);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.7);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            box-shadow: var(--shadow-hover);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+            background: var(--bg-dark);
+        }
+
+        .modal-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .modal-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-role {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-bio {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        .modal-skills {
+            margin-bottom: 2rem;
+        }
+
+        .modal-skills h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: var(--primary-gradient);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .modal-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .modal-social a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-social a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-social a.linkedin:hover { 
+            background: #0077b5; 
+            color: white;
+            border-color: #0077b5;
+        }
+        .modal-social a.github:hover { 
+            background: #333; 
+            color: white;
+            border-color: #333;
+        }
+        .modal-social a.twitter:hover { 
+            background: #1da1f2; 
+            color: white;
+            border-color: #1da1f2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle-float 6s ease-in-out infinite;
+        }
+
+        @keyframes particle-float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 15, 35, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem 0;
+                border-top: 1px solid rgba(102, 126, 234, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .mobile-menu.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .mobile-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .hero {
+                padding: 120px 1rem 80px;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .scroll-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .modal-avatar {
+                width: 150px;
+                height: 150px;
+            }
+
+            .modal-name {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 100px 1rem 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .team-section, .testimonials, .skills-section {
+                padding: 80px 1rem;
+            }
+
+            .team-card {
+                padding: 2rem;
+            }
+
+            .testimonial {
+                padding: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .team-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .team-name {
+                font-size: 1.4rem;
+            }
+
+            .skills-list {
+                gap: 0.3rem;
+            }
+
+            .skill-tag {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#" class="logo">Our Team</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Meet the People Behind the Vision</h1>
+            <p>Our passionate team is dedicated to delivering excellence and innovation in every project we undertake. We combine creativity, expertise, and cutting-edge technology.</p>
+            <a href="#team" class="hero-cta">
+                <span>Meet Our Team</span>
+                <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="team-section" id="team">
+        <h2 class="section-title fade-in">Our Team Members</h2>
+        <p class="section-subtitle fade-in">Meet the talented individuals who make our vision a reality</p>
+        <div class="team-grid">
+            <div class="team-card fade-in" data-member="sarah">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="Sarah Johnson" loading="lazy">
+                </div>
+                <h3 class="team-name">Sarah Johnson</h3>
+                <p class="team-role">Frontend Developer</p>
+                <p class="team-bio">"Creating beautiful, user-friendly interfaces is my passion. I believe great design should be both functional and delightful."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="Sarah's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="Sarah's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="Sarah's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card fade-in" data-member="mike">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="Mike Chen" loading="lazy">
+                </div>
+                <h3 class="team-name">Mike Chen</h3>
+                <p class="team-role">Backend Developer</p>
+                <p class="team-bio">"I love building robust, scalable systems that power amazing user experiences. Clean code is my obsession."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="Mike's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="Mike's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="Mike's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card fade-in" data-member="emma">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="Emma Davis" loading="lazy">
+                </div>
+                <h3 class="team-name">Emma Davis</h3>
+                <p class="team-role">UX/UI Designer</p>
+                <p class="team-bio">"Design is not just how it looks, but how it works. I craft experiences that users love and remember."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="Emma's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="Emma's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="Emma's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card fade-in" data-member="alex">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="Alex Rodriguez" loading="lazy">
+                </div>
+                <h3 class="team-name">Alex Rodriguez</h3>
+                <p class="team-role">Full Stack Developer</p>
+                <p class="team-bio">"I bridge the gap between frontend and backend, creating seamless, end-to-end solutions that just work."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="Alex's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="Alex's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="Alex's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card fade-in" data-member="lisa">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="Lisa Park" loading="lazy">
+                </div>
+                <h3 class="team-name">Lisa Park</h3>
+                <p class="team-role">Project Manager</p>
+                <p class="team-bio">"I ensure our team delivers exceptional results on time. Organization and communication are my superpowers."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="Lisa's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="Lisa's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="Lisa's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card fade-in" data-member="david">
+                <div class="team-avatar">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face&auto=format&q=80" alt="David Wilson" loading="lazy">
+                </div>
+                <h3 class="team-name">David Wilson</h3>
+                <p class="team-role">DevOps Engineer</p>
+                <p class="team-bio">"I make sure our applications run smoothly in production. Automation and reliability are what I live for."</p>
+                <div class="social-links">
+                    <a href="#" class="linkedin" aria-label="David's LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="github" aria-label="David's GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="twitter" aria-label="David's Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+        <div class="skills-container">
+            <h2 class="section-title fade-in">Our Expertise</h2>
+            <p class="section-subtitle fade-in">The technologies and skills that power our success</p>
+            <div class="skills-grid">
+                <div class="skill-item slide-in-left">
+                    <div class="skill-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3 class="skill-name">React Development</h3>
+                    <p class="skill-description">Building dynamic and interactive user interfaces</p>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <h3 class="skill-name">Node.js</h3>
+                    <p class="skill-description">Scalable backend solutions and APIs</p>
+                </div>
+                <div class="skill-item slide-in-right">
+                    <div class="skill-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <h3 class="skill-name">Cloud Solutions</h3>
+                    <p class="skill-description">AWS and cloud infrastructure management</p>
+                </div>
+                <div class="skill-item slide-in-left">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="skill-name">Mobile First</h3>
+                    <p class="skill-description">Responsive design for all devices</p>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="skill-name">Database Design</h3>
+                    <p class="skill-description">Efficient data management and optimization</p>
+                </div>
+                <div class="skill-item slide-in-right">
+                    <div class="skill-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="skill-name">Security</h3>
+                    <p class="skill-description">Implementing robust security measures</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title fade-in">What People Say</h2>
+            <p class="section-subtitle fade-in">Hear from our satisfied clients and partners</p>
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">This team delivered an exceptional product that exceeded all our expectations. Their attention to detail and commitment to quality is unmatched in the industry.</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Jennifer Martinez</div>
+                    <div class="testimonial-role">CEO, TechCorp Solutions</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">Working with this team was a game-changer for our business. They transformed our vision into reality with incredible professionalism and technical expertise.</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Robert Taylor</div>
+                    <div class="testimonial-role">CTO, InnovateLabs</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">The level of creativity and technical expertise this team brings to every project is remarkable. They are true partners in innovation and success.</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Amanda Foster</div>
+                    <div class="testimonial-role">Product Manager, StartupXYZ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> hello@ourteam.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Digital City, DC 10001</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Stay connected with our latest updates</p>
+                <div class="footer-social">
+                    <a href="#" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Mobile Apps</a></li>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#">DevOps</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Our Team. All rights reserved. | Designed with ❤️</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-avatar">
+                <img id="modal-img" src="" alt="" loading="lazy">
+            </div>
+            <h3 class="modal-name" id="modal-name"></h3>
+            <p class="modal-role" id="modal-role"></p>
+            <p class="modal-bio" id="modal-bio"></p>
+            <div class="modal-skills" id="modal-skills">
+                <h4>Skills & Technologies</h4>
+                <div class="skills-list" id="skills-list"></div>
+            </div>
+            <div class="modal-social" id="modal-social">
+                <a href="#" class="linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scroll-top" title="Back to top" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const teamData = {
+            sarah: {
+                name: 'Sarah Johnson',
+                role: 'Senior Frontend Developer',
+                bio: 'With over 6 years of experience in React, Vue.js, and modern frontend technologies, Sarah creates stunning user interfaces that combine beautiful design with exceptional functionality. She\'s passionate about accessibility, performance optimization, and mentoring junior developers. Sarah has led multiple successful projects and is known for her attention to detail and creative problem-solving abilities.',
+                img: 'https://images.unsplash.com/photo-1494790108755-2616b056b8b3?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['React', 'Vue.js', 'TypeScript', 'CSS3', 'Figma', 'Accessibility', 'Performance Optimization']
+            },
+            mike: {
+                name: 'Mike Chen',
+                role: 'Backend Architecture Lead',
+                bio: 'Mike is our backend wizard with deep expertise in Node.js, Python, microservices, and cloud architecture. He ensures our systems are scalable, secure, and lightning-fast. With a background in distributed systems and database optimization, Mike has architected solutions handling millions of users. His code is poetry in motion, and he\'s passionate about clean architecture principles.',
+                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['Node.js', 'Python', 'AWS', 'Docker', 'PostgreSQL', 'Microservices', 'System Architecture']
+            },
+            emma: {
+                name: 'Emma Davis',
+                role: 'Lead UX/UI Designer',
+                bio: 'Emma brings 7 years of design experience, specializing in user research, interface design, and design systems. She believes in designing with empathy and creating experiences that delight users at every touchpoint. Emma has worked with Fortune 500 companies and startups alike, always focusing on user-centered design principles and data-driven decisions.',
+                img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['Figma', 'Sketch', 'Adobe XD', 'User Research', 'Prototyping', 'Design Systems', 'Information Architecture']
+            },
+            alex: {
+                name: 'Alex Rodriguez',
+                role: 'Senior Full Stack Developer',
+                bio: 'Alex is our versatile full-stack developer who seamlessly works across the entire technology stack. With expertise in both frontend and backend technologies, he creates complete, integrated solutions that just work. Alex has a knack for understanding complex business requirements and translating them into elegant technical solutions.',
+                img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['React', 'Node.js', 'MongoDB', 'GraphQL', 'Jest', 'Next.js', 'Express.js']
+            },
+            lisa: {
+                name: 'Lisa Park',
+                role: 'Senior Project Manager',
+                bio: 'Lisa keeps our projects on track with her exceptional organizational skills and clear communication. She\'s a certified PMP with 8 years of experience managing complex technical projects. Lisa excels at stakeholder management, risk assessment, and ensuring teams deliver high-quality results on time and within budget. Her leadership style fosters collaboration and innovation.',
+                img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['Agile/Scrum', 'JIRA', 'Risk Management', 'Stakeholder Management', 'Team Leadership', 'Budget Planning', 'Quality Assurance']
+            },
+            david: {
+                name: 'David Wilson',
+                role: 'Lead DevOps Engineer',
+                bio: 'David ensures our applications run smoothly in production with his expertise in Docker, Kubernetes, AWS, and CI/CD pipelines. He\'s passionate about automation, monitoring, and creating robust deployment pipelines. David has implemented infrastructure solutions that have improved deployment frequency by 300% while maintaining 99.9% uptime.',
+                img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+                skills: ['Docker', 'Kubernetes', 'AWS', 'Jenkins', 'Terraform', 'Monitoring', 'CI/CD']
+            }
+        };
+
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            setTimeout(() => {
+                loadingScreen.classList.add('fade-out');
+            }, 1000);
+        });
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        navLinks.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        const scrollTopBtn = document.getElementById('scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modal-close');
+        const teamCards = document.querySelectorAll('.team-card');
+
+        teamCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const memberKey = card.getAttribute('data-member');
+                const member = teamData[memberKey];
+                
+                if (member) {
+                    document.getElementById('modal-img').src = member.img;
+                    document.getElementById('modal-img').alt = member.name;
+                    document.getElementById('modal-name').textContent = member.name;
+                    document.getElementById('modal-role').textContent = member.role;
+                    document.getElementById('modal-bio').textContent = member.bio;
+                    
+                    const skillsList = document.getElementById('skills-list');
+                    skillsList.innerHTML = '';
+                    member.skills.forEach(skill => {
+                        const skillTag = document.createElement('span');
+                        skillTag.className = 'skill-tag';
+                        skillTag.textContent = skill;
+                        skillsList.appendChild(skillTag);
+                    });
+                    
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('.team-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        document.querySelectorAll('.skill-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+            return particle;
+        }
+
+        const hero = document.querySelector('.hero');
+        for (let i = 0; i < 15; i++) {
+            hero.appendChild(createParticle());
+        }
+
+        let ticking = false;
+        
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (heroContent && scrolled < window.innerHeight) {
+                const speed = 0.3;
+                heroContent.style.transform = `translateY(${scrolled * speed}px)`;
+            }
+            
+            ticking = false;
+        }
+
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick);
+
+        setInterval(() => {
+            const cards = document.querySelectorAll('.team-card, .skill-item');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            
+            randomCard.classList.add('pulse');
+            setTimeout(() => {
+                randomCard.classList.remove('pulse');
+            }, 2000);
+        }, 8000);
+
+        const images = document.querySelectorAll('img');
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.classList.add('loaded');
+                    }
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+
+        images.forEach(img => {
+            imageObserver.observe(img);
+        });
+
+        let clickCount = 0;
+        document.querySelector('.logo').addEventListener('click', (e) => {
+            e.preventDefault();
+            clickCount++;
+            if (clickCount === 5) {
+                const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                document.documentElement.style.setProperty('--accent-color', randomColor);
+                setTimeout(() => {
+                    document.documentElement.style.setProperty('--accent-color', '#667eea');
+                }, 2000);
+                clickCount = 0;
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            document.querySelectorAll('img').forEach(img => {
+                img.src = '';
+            });
+        });
+
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        if (!prefersDarkScheme.matches) {
+            document.documentElement.style.setProperty('--bg-dark', '#1a1a2e');
+            document.documentElement.style.setProperty('--bg-card', '#16213e');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.title = '👋 Come back to Our Team!';
+            } else {
+                document.title = 'Our Team - Meet the Vision';
+            }
+        });
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        const debouncedResize = debounce(() => {
+            const cards = document.querySelectorAll('.team-card');
+            cards.forEach(card => {
+                card.style.height = 'auto';
+            });
+        }, 250);
+
+        window.addEventListener('resize', debouncedResize);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swUrl = `data:text/javascript,
+                    self.addEventListener('fetch', event => {
+                        if (event.request.destination === 'image') {
+                            event.respondWith(
+                                caches.open('images').then(cache => {
+                                    return cache.match(event.request).then(response => {
+                                        return response || fetch(event.request).then(fetchResponse => {
+                                            cache.put(event.request, fetchResponse.clone());
+                                            return fetchResponse;
+                                        });
+                                    });
+                                })
+                            );
+                        }
+                    });
+                `;
+                
+                navigator.serviceWorker.register(`data:text/javascript;base64,${btoa(swUrl)}`)
+                    .catch(() => {});
+            });
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @media (max-width: 320px) {
+                .hero h1 { font-size: 1.8rem; }
+                .team-card { padding: 1.5rem; }
+                .team-avatar { width: 100px; height: 100px; }
+                .modal-content { padding: 1.5rem; margin: 0.5rem; }
+            }
+            
+            @media (min-width: 1600px) {
+                .hero h1 { font-size: 5rem; }
+                .section-title { font-size: 3.5rem; }
+                .team-grid { grid-template-columns: repeat(3, 1fr); }
+            }
+            
+            .team-card:focus-within {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-primary);
+                border-color: var(--accent-color);
+            }
+            
+            .social-links a:focus,
+            .modal-social a:focus,
+            .footer-social a:focus {
+                outline: 2px solid var(--accent-color);
+                outline-offset: 2px;
+            }
+            
+            .nav-links a:focus {
+                color: var(--text-primary);
+                outline: 2px solid var(--accent-color);
+                outline-offset: 4px;
+                border-radius: 4px;
+            }
+        `;
+        document.head.appendChild(style);
+
+        const metaTheme = document.createElement('meta');
+        metaTheme.name = 'theme-color';
+        metaTheme.content = '#667eea';
+        document.head.appendChild(metaTheme);
+
+        const preloadLinks = [
+            'https://images.unsplash.com/photo-1494790108755-2616b056b8b3?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face&auto=format&q=80',
+            'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face&auto=format&q=80'
+        ];
+
+        preloadLinks.forEach(src => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = src;
+            document.head.appendChild(link);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    link.click();
+                }
+            });
+        });
+
+        const teamSection = document.getElementById('team');
+        if (teamSection) {
+            teamSection.setAttribute('aria-label', 'Team members section');
+        }
+
+        document.querySelectorAll('.team-card').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
+        const touchDevice = 'ontouchstart' in window;
+        if (touchDevice) {
+            document.body.classList.add('touch-device');
+            
+            const touchStyle = document.createElement('style');
+            touchStyle.textContent = `
+                .touch-device .team-card:hover {
+                    transform: none;
+                }
+                .touch-device .team-card:active {
+                    transform: translateY(-10px);
+                }
+            `;
+            document.head.appendChild(touchStyle);
+        }
+
+        console.log('%c🚀 Team Page Loaded Successfully!', 'color: #667eea; font-size: 20px; font-weight: bold;');
+        console.log('%c✨ Features: Responsive Design, Accessibility, Performance Optimized', 'color: #764ba2; font-size: 14px;');
+        console.log('%c💫 All images optimized, animations smooth, touch-friendly', 'color: #667eea; font-size: 12px;');
+    </script>
+</body>
+</html>
